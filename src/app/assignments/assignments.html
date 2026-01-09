@@ -1,0 +1,36 @@
+<h2> {{title}} </h2>
+
+@if(formVisible) {
+  <app-add-assignment (nouvelAssignment)="onNouvelAssignment($event)">
+  </app-add-assignment>
+} @else {
+  <div class="container">
+    <button mat-flat-button color="accent" class="ajout-btn" (click)="onAddAssignmentBtnClick()">
+      Ajouter Assignment
+    </button>
+  </div>
+
+  <h1>Liste des Assignments:</h1>
+
+  <mat-divider></mat-divider>
+  <mat-list>
+  @for(assignment of assignments; track assignment.nom) {
+    <h3 mat-subheader>{{assignment.dateDeRendu| date:'dd/MM/yyyy'}}</h3>
+    <mat-list-item (click)="assignmentClique(assignment)">
+      @if (assignment.rendu) {
+        <p appRendu>
+          Le devoir {{assignment.nom}} a été rendu le {{assignment.dateDeRendu | date: 'dd/MM/yyyy'}}.
+        </p>
+      } @else {
+        <p appNonRendu>
+          Le devoir {{assignment.nom}} doit être rendu le {{assignment.dateDeRendu | date: 'dd/MM/yyyy'}}.
+        </p>
+      }
+    </mat-list-item>
+  }
+  </mat-list>
+
+  <h1>Detail d'un assignment</h1>
+  <app-assignment-detail [assignmentTransmis]="assignmentSelectionne">
+  </app-assignment-detail>
+}
